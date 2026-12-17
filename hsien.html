@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>絃外之音 Beyond the Strings | 專業樂器教學與精選樂器行</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC 與 Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        amber: {
+                            850: '#78350f',
+                            950: '#451a03',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-amber-600 selection:text-white">
+
+    <!-- ==================== 導覽列 (Navbar) ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 品牌 Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-md group-hover:bg-amber-800 transition">
+                        <i class="fa-solid fa-music text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight text-stone-900 block leading-none">絃外之音</span>
+                        <span class="text-xs text-stone-500 tracking-widest uppercase">Beyond the Strings</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版導覽連結 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-stone-600 hover:text-amber-700 font-medium transition">關於我們</a>
+                    <a href="#courses" class="text-stone-600 hover:text-amber-700 font-medium transition">音樂課程招生</a>
+                    <a href="#instruments" class="text-stone-600 hover:text-amber-700 font-medium transition">精選樂器銷售</a>
+                    <a href="#faq" class="text-stone-600 hover:text-amber-700 font-medium transition">常見問題</a>
+                </nav>
+
+                <!-- 桌面版主要聯絡按鈕 -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button onclick="openContactModal('一般諮詢', '')" class="px-6 py-2.5 rounded-full bg-amber-700 hover:bg-amber-800 text-white font-medium shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition duration-200 flex items-center space-x-2">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>與我聯絡</span>
+                    </button>
+                </div>
+
+                <!-- 手機版漢堡選單按鈕 -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-stone-600 hover:bg-stone-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#about" class="block py-2 text-stone-700 hover:text-amber-700 font-medium mobile-link">關於我們</a>
+            <a href="#courses" class="block py-2 text-stone-700 hover:text-amber-700 font-medium mobile-link">音樂課程招生</a>
+            <a href="#instruments" class="block py-2 text-stone-700 hover:text-amber-700 font-medium mobile-link">精選樂器銷售</a>
+            <a href="#faq" class="block py-2 text-stone-700 hover:text-amber-700 font-medium mobile-link">常見問題</a>
+            <div class="pt-2">
+                <button onclick="openContactModal('一般諮詢', ''); toggleMobileMenu();" class="w-full py-3 rounded-xl bg-amber-700 text-white font-medium shadow flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>立即與我聯絡</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 主視覺區塊 (Hero Section) ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-stone-900 text-white">
+        <!-- 背景圖片與遮罩 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/292524/ffffff?text=Melody+Forest+Music'" 
+                 alt="音樂教室與樂器背景" 
+                 class="w-full h-full object-cover opacity-35">
+            <div class="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-900/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>2026 新學期招生中 ・ 全館樂器享學生專屬優惠</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+                    讓每一個音符，<br>
+                    成為你生活中的<span class="text-amber-400">溫暖陪伴</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-stone-300 mb-10 leading-relaxed">
+                    無論是零基礎的音樂啟蒙，還是進階的演奏技巧，我們提供一對一專業師資指導，並為您嚴選音色純淨的各類樂器。
+                </p>
+                
+                <!-- 行動呼籲按鈕群 -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#courses" class="px-8 py-4 rounded-full bg-amber-600 hover:bg-amber-500 text-white font-semibold text-lg shadow-lg shadow-amber-900/50 transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>探索熱門課程</span>
+                    </a>
+                    <a href="#instruments" class="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold text-lg transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-guitar"></i>
+                        <span>瀏覽精選樂器</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 品牌特色 (About / Features) ==================== -->
+    <section id="about" class="py-16 bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 flex items-start space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">科班與演出級師資</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">每位老師皆具備豐富教學與舞台經驗，依據學生程度與興趣量身打造專屬課綱。</p>
+                    </div>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 flex items-start space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">售前調音與終身保固諮詢</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">每把售出的樂器皆經過專業技師調整弦距與音準，讓初學者也能輕鬆按弦、愛上彈奏。</p>
+                    </div>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 flex items-start space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">獨立隔音琴房免費練琴</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">學員享有平日琴房預約練習福利，家中暫無樂器也能安心培養穩定的練琴習慣。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 音樂課程招生 (Courses Section) ==================== -->
+    <section id="courses" class="py-20 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-700 font-semibold tracking-wider uppercase text-sm">Music Courses</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 mt-2 mb-4">熱門音樂課程招生</h2>
+                <p class="text-stone-600">提供一對一精緻教學與雙人精緻小班，歡迎兒童、成人及銀髮族報名體驗。</p>
+            </div>
+
+            <!-- 課程卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 課程 1：木吉他 / 電吉他 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Guitar+Course'" 
+                             alt="木吉他與電吉他課程" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-stone-900/80 text-white text-xs font-medium backdrop-blur-sm">熱門首選</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">木吉他 / 電吉他彈唱</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">從基礎和弦、節奏刷法到指彈 Fingerstyle 與電吉他 Solo 技巧，三個月學會自彈自唱。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">一對一 (50分鐘/堂)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 3,200 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/試聽【木吉他 / 電吉他彈唱】課程')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與預約試聽</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 2：古典與流行鋼琴 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Piano+Course'" 
+                             alt="古典與流行鋼琴課程" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-medium">全齡皆宜</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">古典 / 流行爵士鋼琴</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">紮實視譜與觸鍵訓練，亦可學習流行曲即興伴奏、電影配樂演奏，教室配備平台與直立鋼琴。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">一對一 (50分鐘/堂)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 3,600 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/試聽【古典 / 流行爵士鋼琴】課程')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與預約試聽</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 3：爵士鼓與節奏打擊 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Drum+Course'" 
+                             alt="爵士鼓課程" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-stone-900/80 text-white text-xs font-medium backdrop-blur-sm">釋放壓力</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">現代爵士鼓與節奏</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">訓練四肢協調與穩定律動感，搭配真實真鼓與專業隔音鼓房，享受隨音樂暢快打擊的樂趣。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">一對一 (50分鐘/堂)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 3,400 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/試聽【現代爵士鼓與節奏】課程')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與預約試聽</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 4：小提琴與弦樂 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Violin+Course'" 
+                             alt="小提琴課程" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-stone-900/80 text-white text-xs font-medium backdrop-blur-sm">優雅氣質</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">小提琴 / 大提琴演奏</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">正確持弓與音準建立，提供各尺寸教學用琴租借服務，讓孩子與成人都能輕鬆踏入弦樂世界。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">一對一 (50分鐘/堂)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 3,600 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/試聽【小提琴 / 大提琴演奏】課程')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與預約試聽</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 5：管樂團課程 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Wind+Band+Course'" 
+                             alt="管樂團課程" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-medium">合奏與檢定</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">管樂團課程（木管 / 銅管）</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">涵蓋長笛、單簧管、薩克斯風、小號與長號，結合分部技巧指導、樂團合奏默契訓練與校隊甄選輔導。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">個別指導 / 團練合奏</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 3,600 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/試聽【管樂團課程（木管 / 銅管）】')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與預約試聽</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 6：長笛課程 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551710029-607e06bd45ff?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Flute+Course'" 
+                             alt="長笛課程" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-stone-900/80 text-white text-xs font-medium backdrop-blur-sm">清亮悠揚</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">長笛個別與檢定課程</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">從正確吹口氣息控制、運指靈活度到古典小品與流行曲目詮釋，適合零基礎入門與音樂班檢定準備。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">一對一 (50分鐘/堂)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 3,600 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/試聽【長笛個別與檢定課程】')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與預約試聽</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 7：薩克斯風課程 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514119412350-e174d90d280e?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Saxophone+Course'" 
+                             alt="薩克斯風課程" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-medium">成人人氣</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">薩克斯風（高音 / 中音 / 次中音）</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">易學好上手、音色迷人飽滿！從嘴型腹式呼吸、流行金曲吹奏到爵士即興律動，無樂理基礎也能輕鬆圓夢。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">一對一 (50分鐘/堂)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 3,600 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/試聽【薩克斯風】課程')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與預約試聽</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 8：薩克斯風重奏團 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Saxophone+Ensemble'" 
+                             alt="薩克斯風重奏團" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-medium">以樂會友</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">薩克斯風重奏團</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">集結高音、中音、次中音與上低音薩克斯風四聲部合奏，訓練多聲部和聲聽覺與舞台默契，定期舉辦成果發表會。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">精緻重奏團班 (90分鐘/堂)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 2,800 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/詢問【薩克斯風重奏團】')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與報名入團</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 9：豎笛（單簧管）課程 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-stone-200 flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1569791832138-fbdd9a500384?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/78350f/ffffff?text=Clarinet+Course'" 
+                             alt="豎笛課程" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-stone-900/80 text-white text-xs font-medium backdrop-blur-sm">溫潤木管</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">豎笛（單簧管）專修課程</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">橫跨三個八度的寬廣音域與醇厚木管音色，指導簧片挑選、吐音技巧與管樂團分部曲目，適合兒童啟蒙與成人進修。</p>
+                        <div class="border-t border-stone-100 pt-4 mb-5">
+                            <div class="flex justify-between items-center text-sm mb-1">
+                                <span class="text-stone-500">上課形式</span>
+                                <span class="font-medium text-stone-800">一對一 (50分鐘/堂)</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-stone-500">一期學費 (4堂)</span>
+                                <span class="font-bold text-amber-700 text-base">NT$ 3,600 起</span>
+                            </div>
+                        </div>
+                        <button onclick="openContactModal('課程試聽預約', '我想報名/試聽【豎笛（單簧管）專修課程】')" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-amber-700 text-white font-medium transition flex items-center justify-center space-x-2">
+                            <span>諮詢與預約試聽</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 精選樂器銷售館 (Instruments Store Section) ==================== -->
+    <section id="instruments" class="py-20 bg-white border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-amber-700 font-semibold tracking-wider uppercase text-sm">Instrument Store</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 mt-2 mb-4">精選樂器銷售館</h2>
+                <p class="text-stone-600">全館樂器皆由專業技師完成出廠微調與音準檢測，購買即享門市售後保固與學員專屬優惠。</p>
+            </div>
+
+            <!-- 樂器分類篩選按鈕列 -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
+                <button onclick="filterProducts('all', this)" class="filter-btn px-5 py-2.5 rounded-full bg-amber-700 text-white font-medium text-sm shadow-sm transition">
+                    全部樂器 (13)
+                </button>
+                <button onclick="filterProducts('keyboard', this)" class="filter-btn px-5 py-2.5 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 font-medium text-sm transition">
+                    鋼琴 / 數位鋼琴 / 電子琴
+                </button>
+                <button onclick="filterProducts('wind', this)" class="filter-btn px-5 py-2.5 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 font-medium text-sm transition">
+                    管樂器與配件
+                </button>
+                <button onclick="filterProducts('string', this)" class="filter-btn px-5 py-2.5 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 font-medium text-sm transition">
+                    吉他 / 貝士 / 提琴 / 烏克麗麗
+                </button>
+                <button onclick="filterProducts('percussion', this)" class="filter-btn px-5 py-2.5 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 font-medium text-sm transition">
+                    爵士鼓
+                </button>
+            </div>
+
+            <!-- 樂器商品網格 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- 1. 傳統原聲鋼琴 -->
+                <div data-category="keyboard" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1552422535-c45813c61732?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Acoustic+Piano'" 
+                             alt="傳統原聲直立鋼琴" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-700 text-white text-xs font-medium">原廠保固</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">鍵盤系列</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">傳統原聲直立鋼琴</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">嚴選雲杉木響板與精密打弦系統，共鳴深邃飽滿，附贈升降琴椅、防潮棒與首次免費調音。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 68,000 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【傳統原聲直立鋼琴】的規格與門市試彈預約')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 數位鋼琴 -->
+                <div data-category="keyboard" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Digital+Piano'" 
+                             alt="88鍵重錘數位電鋼琴" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-medium">居家練琴首選</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">鍵盤系列</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">88 鍵重錘數位鋼琴</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">擬真平台鋼琴漸進式配重琴鍵，支援耳機靜音練習與藍牙 MIDI 連線，深夜練琴不擾鄰。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 22,800 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【88鍵重錘數位鋼琴】的款式與價格')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 電子琴 -->
+                <div data-category="keyboard" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Electronic+Keyboard'" 
+                             alt="多功能手提電子琴" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-medium">輕巧好攜帶</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">鍵盤系列</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">多功能手提電子琴</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">內建數百種樂器音色與自動伴奏節奏，具備力度感應琴鍵，適合兒童音樂啟蒙與編曲創作。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 6,500 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【多功能手提電子琴】的型號推薦')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. 長笛 -->
+                <div data-category="wind" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1551710029-607e06bd45ff?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Flute'" 
+                             alt="鍍銀初階與進階長笛" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-medium">老師精選款</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">管樂器系列</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">鍍銀 / 銀頭長笛 (Flute)</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">曲列式按鍵與 E 鍵裝置設計，吹奏省力、音色清澈甜美，附原廠硬盒、通條棒與拭銀布。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 12,800 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【長笛 (Flute)】的品牌與價格')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. 薩克斯風 (SAX) -->
+                <div data-category="wind" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1514119412350-e174d90d280e?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Saxophone'" 
+                             alt="薩克斯風 SAX" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-700 text-white text-xs font-medium">台灣精品工藝</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">管樂器系列</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">薩克斯風 SAX（中音 / 次中音）</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">精選黃銅管體與義大利進口皮墊，共鳴渾厚、音準穩定，購琴即贈吹嘴、頸帶與專用保養組。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 24,500 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【薩克斯風 SAX】的試吹與選購方案')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. 豎笛（單簧管） -->
+                <div data-category="wind" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1569791832138-fbdd9a500384?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Clarinet'" 
+                             alt="降B調豎笛單簧管" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-medium">管樂團指定</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">管樂器系列</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">降 B 調豎笛（單簧管）</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">提供耐用 ABS 樹脂與烏木管身選擇，按鍵手感流暢精準，附原廠吹嘴、束圈與通條布。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 14,500 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【豎笛（單簧管）】的型號與價格')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. 小提琴 -->
+                <div data-category="string" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Violin'" 
+                             alt="手工實木小提琴套組" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-medium">全尺寸齊全</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">弦樂與彈撥</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">手工實木小提琴套組</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">雲杉面板與楓木背側板自然風乾製作，提供 1/16 至 4/4 全尺寸，內含琴盒、琴弓、松香與肩墊。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 6,800 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【手工實木小提琴】的尺寸與款式')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. 民謠木吉他 -->
+                <div data-category="string" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Acoustic+Guitar'" 
+                             alt="面單板民謠木吉他" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-700 text-white text-xs font-medium">熱銷推薦</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">弦樂與彈撥</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">面單板 / 全單板民謠吉他</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">技師手工調整低弦距好按不痛手，音色溫暖清亮，購琴即贈厚琴袋、調音器、移調夾與彈片。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 4,500 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【民謠木吉他】的款式與試彈')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. 電吉他 -->
+                <div data-category="string" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Electric+Guitar'" 
+                             alt="經典款電吉他與音箱組" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-medium">搖滾 / 流行</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">弦樂與彈撥</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">經典款電吉他（可搭音箱組）</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">涵蓋 ST、TL 與 LP 多元拾音器配置，從清脆 Funk 節奏到飽滿破音 Solo 皆能輕鬆駕馭。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 6,800 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【電吉他】與入門音箱套組')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. 電貝士 -->
+                <div data-category="string" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Electric+Bass'" 
+                             alt="四弦電貝士 Electric Bass" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-medium">樂團低音靈魂</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">弦樂與彈撥</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">四弦 / 五弦電貝士 (Electric Bass)</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">纖細舒適琴頸設計，低頻厚實富有彈性，出廠已完成八度音與琴頸曲度精準校正。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 7,500 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【電貝士 (Electric Bass)】的型號與價格')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. 烏克麗麗 -->
+                <div data-category="string" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1588449668365-d15e397f6787?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Ukulele'" 
+                             alt="相思木與桃花心木烏克麗麗" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-medium">親子入門首選</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">弦樂與彈撥</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">相思木 / 桃花心木烏克麗麗</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">提供 21 吋、23 吋與 26 吋規格，搭配義大利 Aquila 尼龍弦，輕盈好抱、音色清脆陽光。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 1,980 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【烏克麗麗】的尺寸與款式')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. 爵士鼓 -->
+                <div data-category="percussion" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Drum+Set'" 
+                             alt="五件式傳統爵士鼓與電子鼓" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-stone-900 text-white text-xs font-medium">真鼓 / 電子鼓</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">打擊樂器</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">五件式爵士鼓組 / 網狀電子鼓</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">提供舞台級樺木五件式真鼓，以及適合居家公寓練習的超靜音全網狀鼓面電子鼓套組。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市優惠價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 16,800 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【爵士鼓組 / 電子鼓】的規格與價格')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢購買</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. 管樂器配件 -->
+                <div data-category="wind" class="product-card bg-stone-50 rounded-2xl overflow-hidden border border-stone-200 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/292524/ffffff?text=Wind+Accessories'" 
+                             alt="管樂器專業配件耗材" 
+                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-medium">現貨齊全</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1">管樂器系列</span>
+                        <h3 class="text-xl font-bold text-stone-900 mb-2">管樂器專業配件與保養耗材</h3>
+                        <p class="text-stone-600 text-sm mb-4 flex-1">供應 Vandoren / D'Addario 竹片、專業吹嘴、束圈、軟木膏、按鍵油、吸水紙與樂器專用立架。</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-stone-200">
+                            <div>
+                                <span class="text-xs text-stone-500 block">門市售價</span>
+                                <span class="text-lg font-bold text-stone-900">NT$ 120 起</span>
+                            </div>
+                            <button onclick="openContactModal('樂器購買與試奏諮詢', '我想詢問【管樂器配件耗材】（請註明樂器與品項）')" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-medium transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-cart-shopping text-xs"></i>
+                                <span>洽詢訂購</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 常見問題 (FAQ Section) ==================== -->
+    <section id="faq" class="py-20 bg-stone-50 border-t border-stone-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-amber-700 font-semibold tracking-wider uppercase text-sm">FAQ</span>
+                <h2 class="text-3xl font-bold text-stone-900 mt-2">常見問題解答</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-stone-900 text-lg mb-2 flex items-center">
+                        <i class="fa-solid fa-circle-question text-amber-600 mr-2.5"></i>
+                        完全沒有音樂基礎、看不懂五線譜也可以報名嗎？
+                    </h3>
+                    <p class="text-stone-600 text-sm leading-relaxed pl-7">當然可以！超過 70% 的學員都是從零開始。老師會從最基礎的認識音符、節奏與正確姿勢教起，讓您在沒有壓力的環境下享受音樂。</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-stone-900 text-lg mb-2 flex items-center">
+                        <i class="fa-solid fa-circle-question text-amber-600 mr-2.5"></i>
+                        上課前需要先自己買好樂器嗎？
+                    </h3>
+                    <p class="text-stone-600 text-sm leading-relaxed pl-7">不需要急著購買！上課時教室皆免費提供教學用琴（管樂器基於衛生考量，試聽與上課亦備有消毒吹嘴或租借方案）。確認興趣後，老師也會依照您的預算提供專業選購建議。</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-stone-900 text-lg mb-2 flex items-center">
+                        <i class="fa-solid fa-circle-question text-amber-600 mr-2.5"></i>
+                        在「絃外之音」購買樂器有提供售後服務嗎？
+                    </h3>
+                    <p class="text-stone-600 text-sm leading-relaxed pl-7">有的！凡於本店購買任何樂器，皆享有結構保固與基本調整清潔服務（如吉他弦距微調、管樂器按鍵檢修等），並享門市配件耗材專屬折扣。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 底部聯絡資訊區塊 (CTA & Footer) ==================== -->
+    <footer class="bg-stone-900 text-stone-300 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 醒目聯絡呼籲橫幅 -->
+            <div class="bg-gradient-to-r from-amber-800 to-amber-700 rounded-3xl p-8 sm:p-12 mb-16 flex flex-col lg:flex-row items-center justify-between shadow-xl">
+                <div class="text-center lg:text-left mb-6 lg:mb-0">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">準備好開啟您的音樂之旅了嗎？</h2>
+                    <p class="text-amber-100 text-sm sm:text-base">有任何課程疑問、試聽預約或樂器選購需求，歡迎隨時點擊按鈕與我們聯繫！</p>
+                </div>
+                <button onclick="openContactModal('一般諮詢', '')" class="px-8 py-4 rounded-full bg-white text-amber-900 hover:bg-stone-100 font-bold text-lg shadow-lg transform hover:scale-105 transition flex items-center space-x-2 shrink-0">
+                    <i class="fa-solid fa-paper-plane text-amber-700"></i>
+                    <span>立即與我聯絡</span>
+                </button>
+            </div>
+
+            <!-- 頁尾資訊欄 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-stone-800">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-amber-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">絃外之音音樂中心</span>
+                    </div>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        致力於推廣有溫度的音樂教育與高品質樂器銷售，陪伴每一位愛樂人找到屬於自己的聲音。
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">門市與教室資訊</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-location-dot text-amber-500 w-4"></i>
+                            <span>新北市蘆洲區中山二路 162 號</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-phone text-amber-500 w-4"></i>
+                            <span>(02) 8283-8255</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-clock text-amber-500 w-4"></i>
+                            <span>週一至週五 13:00 - 21:30 / 週六日 10:00 - 20:00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">快速聯絡管道</h4>
+                    <p class="text-sm text-stone-400 mb-4">點擊下方按鈕填寫線上表單，我們將於 24 小時內由專人回覆您。</p>
+                    <button onclick="openContactModal('一般諮詢', '')" class="px-5 py-2.5 rounded-xl border border-amber-500 text-amber-400 hover:bg-amber-600 hover:text-white transition text-sm font-medium inline-flex items-center space-x-2">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>線上留言與預約</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-stone-500">
+                &copy; 2026 絃外之音音樂藝術中心 Beyond the Strings Music Academy. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 「與我聯絡」互動視窗 (Contact Modal) ==================== -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/70 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all relative animate-fade-in">
+            
+            <!-- Modal 頂部標題列 -->
+            <div class="bg-stone-900 px-6 py-5 flex items-center justify-between text-white">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-amber-600 flex items-center justify-center">
+                        <i class="fa-solid fa-envelope-open-text text-sm"></i>
+                    </div>
+                    <h3 id="modal-title" class="text-lg font-bold">與我聯絡 / 預約諮詢</h3>
+                </div>
+                <button onclick="closeContactModal()" class="text-stone-400 hover:text-white p-1 rounded-lg transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- 表單內容區 -->
+            <div id="modal-form-container" class="p-6 sm:p-8">
+                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="user-name" class="block text-sm font-medium text-stone-700 mb-1">您的姓名 <span class="text-red-500">*</span></label>
+                            <input type="text" id="user-name" required placeholder="請輸入您的稱呼（例如：陳小姐）" 
+                                   class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-600 focus:border-amber-600 outline-none transition text-sm">
+                        </div>
+
+                        <div>
+                            <label for="user-phone" class="block text-sm font-medium text-stone-700 mb-1">聯絡電話 / LINE ID <span class="text-red-500">*</span></label>
+                            <input type="text" id="user-phone" required placeholder="0912-345-678" 
+                                   class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-600 focus:border-amber-600 outline-none transition text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="user-email" class="block text-sm font-medium text-stone-700 mb-1">電子信箱 (Email) <span class="text-red-500">*</span></label>
+                            <input type="email" id="user-email" required placeholder="example@email.com" 
+                                   class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-600 focus:border-amber-600 outline-none transition text-sm">
+                        </div>
+
+                        <div>
+                            <label for="inquiry-type" class="block text-sm font-medium text-stone-700 mb-1">諮詢項目（自動分流表單）</label>
+                            <select id="inquiry-type" onchange="updateFormContext(this.value)" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-600 focus:border-amber-600 outline-none transition text-sm bg-white">
+                                <option value="課程試聽預約">課程試聽預約</option>
+                                <option value="樂器購買與試奏諮詢">樂器購買與試奏諮詢</option>
+                                <option value="琴房租借 / 樂器維修">琴房租借 / 樂器維修</option>
+                                <option value="一般諮詢">其他一般諮詢</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label id="message-label" for="user-message" class="block text-sm font-medium text-stone-700 mb-1">留言內容 <span class="text-red-500">*</span></label>
+                        <textarea id="user-message" rows="3" required placeholder="請告訴我們您感興趣的樂器、希望上課的時段，或想詢問的商品型號..." 
+                                  class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-amber-600 focus:border-amber-600 outline-none transition text-sm"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit" id="submit-btn" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-800 disabled:bg-stone-400 disabled:cursor-not-allowed text-white font-bold shadow-md transition flex items-center justify-center space-x-2">
+                            <i id="submit-icon" class="fa-solid fa-paper-plane"></i>
+                            <span id="submit-text">送出聯絡訊息</span>
+                        </button>
+                    </div>
+                    <!-- 錯誤提示訊息區 (預設隱藏) -->
+                    <p id="form-error-msg" class="hidden text-xs text-red-600 text-center bg-red-50 py-2 px-3 rounded-lg border border-red-200"></p>
+                </form>
+
+                <!-- 直接聯絡資訊輔助 -->
+                <div class="mt-6 pt-5 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                    <span>也可以直接來電：<strong class="text-stone-800">(02) 8283-8255</strong></span>
+                    <button type="button" onclick="copyPhoneNumber()" class="text-amber-700 hover:underline font-medium flex items-center space-x-1">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-text">複製電話</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 送出成功訊息區 (預設隱藏) -->
+            <div id="modal-success-container" class="hidden p-8 text-center">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 id="success-title" class="text-2xl font-bold text-stone-900 mb-2">訊息已成功送出！</h4>
+                <p id="success-desc" class="text-stone-600 text-sm mb-6 leading-relaxed">
+                    感謝您的聯繫，我們的音樂顧問已經收到您的需求，將於營業時間內盡快透過電話或 LINE 與您確認細節。
+                </p>
+                <button onclick="closeContactModal()" class="px-8 py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-medium transition">
+                    返回瀏覽網站
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript 互動邏輯 ==================== -->
+    <script>
+        // 手機版選單開關
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 樂器商品分類篩選功能
+        function filterProducts(category, clickedBtn) {
+            // 更新按鈕樣式
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-amber-700', 'text-white');
+                btn.classList.add('bg-stone-100', 'text-stone-700');
+            });
+            clickedBtn.classList.remove('bg-stone-100', 'text-stone-700');
+            clickedBtn.classList.add('bg-amber-700', 'text-white');
+
+            // 篩選商品卡片
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 「與我聯絡」彈出視窗控制
+        const contactModal = document.getElementById('contact-modal');
+        const formContainer = document.getElementById('modal-form-container');
+        const successContainer = document.getElementById('modal-success-container');
+        const inquirySelect = document.getElementById('inquiry-type');
+        const messageTextarea = document.getElementById('user-message');
+        const modalTitle = document.getElementById('modal-title');
+        const messageLabel = document.getElementById('message-label');
+
+        /**
+         * 根據選擇的諮詢類型動態更新表單標題與欄位提示
+         * @param {string} type - 諮詢項目
+         */
+        function updateFormContext(type) {
+            if (type === '課程試聽預約') {
+                modalTitle.textContent = '課程報名 / 預約試聽表單';
+                messageLabel.innerHTML = '欲報名課程與方便試聽時段 <span class="text-red-500">*</span>';
+                messageTextarea.placeholder = '例如：我想預約長笛或薩克斯風試聽，平日晚上 7 點後或週六下午皆可...';
+            } else if (type === '樂器購買與試奏諮詢') {
+                modalTitle.textContent = '樂器購買 / 門市試奏諮詢單';
+                messageLabel.innerHTML = '欲詢問樂器型號、預算或配件需求 <span class="text-red-500">*</span>';
+                messageTextarea.placeholder = '例如：想詢問中音薩克斯風入門款價格，並預約週末到店試吹...';
+            } else {
+                modalTitle.textContent = '與我聯絡 / 一般諮詢';
+                messageLabel.innerHTML = '留言內容 <span class="text-red-500">*</span>';
+                messageTextarea.placeholder = '請告訴我們您的需求（如琴房租借時段、樂器保養維修等）...';
+            }
+        }
+
+        /**
+         * 開啟聯絡視窗並可自動帶入諮詢類型與預設內容
+         * @param {string} type - 諮詢項目
+         * @param {string} defaultMsg - 預設帶入的留言內容
+         */
+        function openContactModal(type, defaultMsg) {
+            // 重置表單顯示狀態
+            formContainer.classList.remove('hidden');
+            successContainer.classList.add('hidden');
+
+            // 設定下拉選單與動態文案
+            const selectedType = type || '課程試聽預約';
+            inquirySelect.value = selectedType;
+            updateFormContext(selectedType);
+
+            if (defaultMsg) {
+                messageTextarea.value = defaultMsg;
+            } else {
+                messageTextarea.value = '';
+            }
+
+            contactModal.classList.remove('hidden');
+            contactModal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            contactModal.classList.add('hidden');
+            contactModal.classList.remove('flex');
+        }
+
+        // 點擊視窗外部背景關閉 Modal
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                closeContactModal();
+            }
+        });
+
+        // =========================================================================
+        // Google Apps Script (GAS) 網頁應用程式網址設定
+        // =========================================================================
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxKoz8piZpIowV2waHh1MYuDC3jm_At5Gd8OrMChLnnC8MJu3y3rIWvabYAkmUVZbE3/exec";
+
+        // 處理表單送出並寫入 Google 試算表
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const submitBtn = document.getElementById('submit-btn');
+            const submitIcon = document.getElementById('submit-icon');
+            const submitText = document.getElementById('submit-text');
+            const errorMsg = document.getElementById('form-error-msg');
+
+            // 隱藏先前的錯誤訊息
+            errorMsg.classList.add('hidden');
+
+            // 取得並整理表單欄位資料（與 GAS 端 data.userName 等屬性嚴格對應）
+            const payload = {
+                userName: document.getElementById('user-name').value.trim(),
+                userPhone: document.getElementById('user-phone').value.trim(),
+                userEmail: document.getElementById('user-email').value.trim(),
+                inquiryType: document.getElementById('inquiry-type').value,
+                userMessage: document.getElementById('user-message').value.trim()
+            };
+
+            // 檢查是否已填入真實的 GAS 網址
+            if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請在此貼上")) {
+                errorMsg.textContent = "提醒：尚未設定 GAS_WEB_APP_URL，請先部署 Apps Script 並貼上網址。";
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            // 切換按鈕為「傳送中」防重複點擊狀態
+            submitBtn.disabled = true;
+            submitIcon.className = "fa-solid fa-circle-notch fa-spin";
+            submitText.textContent = "資料傳送中...";
+
+            try {
+                // 關鍵設計：使用 text/plain;charset=utf-8 傳送 JSON 字串
+                // 可避免瀏覽器觸發 CORS preflight (OPTIONS) 請求，完美解決 GAS 跨域錯誤
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    // 根據分流結果動態顯示對應的成功提示
+                    const successTitle = document.getElementById('success-title');
+                    const successDesc = document.getElementById('success-desc');
+                    if (payload.inquiryType === '課程試聽預約') {
+                        successTitle.textContent = '課程預約單已送出！';
+                        successDesc.textContent = '我們已將您的報名資料登錄至「課程報名表單」，教學組老師將於營業時間內與您確認試聽時間。';
+                    } else if (payload.inquiryType === '樂器購買與試奏諮詢') {
+                        successTitle.textContent = '樂器洽詢單已送出！';
+                        successDesc.textContent = '我們已將您的需求登錄至「樂器購買表單」，門市專員將於營業時間內與您聯繫報價與試奏安排。';
+                    } else {
+                        successTitle.textContent = '訊息已成功送出！';
+                        successDesc.textContent = '感謝您的聯繫，我們的服務人員已經收到您的留言，將於營業時間內盡快回覆您。';
+                    }
+
+                    // 切換至成功確認畫面並清空表單
+                    formContainer.classList.add('hidden');
+                    successContainer.classList.remove('hidden');
+                    document.getElementById('contact-form').reset();
+                } else {
+                    throw new Error(result.message || "伺服器回傳寫入失敗");
+                }
+            } catch (error) {
+                console.error("寫入 Google 試算表失敗:", error);
+                errorMsg.textContent = "傳送失敗，請稍後再試或直接來電 (02) 8283-8255 聯繫我們。";
+                errorMsg.classList.remove('hidden');
+            } finally {
+                // 恢復按鈕狀態
+                submitBtn.disabled = false;
+                submitIcon.className = "fa-solid fa-paper-plane";
+                submitText.textContent = "送出聯絡訊息";
+            }
+        }
+
+        // 複製電話號碼輔助功能 (相容 iframe 環境)
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '02-8283-8255';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const copyText = document.getElementById('copy-text');
+                copyText.textContent = '已複製！';
+                setTimeout(() => {
+                    copyText.textContent = '複製電話';
+                }, 2000);
+            } catch (err) {
+                console.error('複製失敗', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
